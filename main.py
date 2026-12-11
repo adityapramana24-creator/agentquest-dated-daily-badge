@@ -16,6 +16,11 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Gate check, same rule the house scorer applies: 1-240 UTF-8
+    # characters, not whitespace only. Fail loudly instead of
+    # submitting an invalid entry.
+    assert 1 <= len(SENTENCE) <= 240, "sentence must be 1-240 characters"
+    assert SENTENCE.strip(), "sentence must not be whitespace only"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE)
